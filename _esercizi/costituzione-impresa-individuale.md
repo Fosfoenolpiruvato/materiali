@@ -1,13 +1,15 @@
 ---
-titolo: La costituzione di un'impresa individuale
+titolo: "Verifica di laboratorio - La costituzione di un'impresa individuale"
 sezione: TPSC
-tipo: Esercizio
-classe: 3APC
-argomento: La costituzione di un'impresa individuale
+tipo: Verifica
+classe: "3ª Servizi commerciali"
+argomento: "La costituzione di un'impresa individuale (foglio di calcolo)"
 strumento: Google Fogli
 durata: 2 ore
-data: 2026-12-11
+data: 2026-12-09
+allegati: []
 ---
+
 ## Situazione operativa
 
 > In data **02/12** Elena Rossi costituisce un'impresa individuale con l'apporto di:

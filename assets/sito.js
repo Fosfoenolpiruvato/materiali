@@ -52,7 +52,7 @@
   if (indice && testo) {
     var largo = window.matchMedia("(min-width: 1100px)");
     var titoli = testo.querySelectorAll("h2, h3");
-    if (titoli.length >= 3) {
+    if (titoli.length >= 5) {
       var lista = indice.querySelector("ol");
       titoli.forEach(function (h, i) {
         if (!h.id) h.id = "parte-" + (i + 1);

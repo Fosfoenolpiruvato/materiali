@@ -378,6 +378,14 @@ h3 { font-size: 1.1rem; margin: 1.6em 0 0.5em; }
 .testo th, .testo td { border: 1px solid var(--bordo); padding: 8px 12px; text-align: left; }
 .testo th { background: var(--accento-chiaro); }
 .testo img { max-width: 100%; height: auto; border-radius: 8px; }
+.testo a:has(> img) { display: block; }
+.testo a > img {
+  display: block;
+  border: 1px solid var(--bordo);
+  background: #fff;
+  cursor: zoom-in;
+}
+.testo p:has(> a > img) + p > em:only-child { color: var(--grigio); font-size: 0.85rem; }
 
 /* Allegati */
 .allegati ul { list-style: none; padding: 0; display: grid; gap: 8px; }
@@ -516,6 +524,14 @@ h3 { font-size: 1.1rem; margin: 1.6em 0 0.5em; }
   .testo ol > li { padding-left: 2.3em; }
   .testo blockquote { padding: 14px 14px; margin-left: -4px; margin-right: -4px; }
   .pulsante { width: 100%; justify-content: center; }
+  .testo p:has(> a > img) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-left: -18px;
+    margin-right: -18px;
+    padding: 0 18px 6px;
+  }
+  .testo a > img { max-width: none; width: 920px; }
   .piede .contenitore { flex-direction: column; }
 }
 

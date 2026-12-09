@@ -28,7 +28,9 @@ layout: default
 <section class="gruppo">
   <h2 class="gruppo-titolo">{% if g.name and g.name != "" %}{{ g.name }}{% else %}Altri materiali{% endif %}</h2>
   <ul class="elenco">
-    {%- for e in g.items %}
+    {%- assign con_ordine = g.items | where_exp: "i", "i.ordine" %}
+    {%- if con_ordine.size > 0 %}{% assign voci = g.items | sort: "ordine", "last" %}{% else %}{% assign voci = g.items %}{% endif %}
+    {%- for e in voci %}
     {% include voce.html voce=e %}
     {%- endfor %}
   </ul>
