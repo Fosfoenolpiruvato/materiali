@@ -1,0 +1,13 @@
+{%- assign v = include.voce -%}
+{%- assign vs = site.data.sezioni | where: "nome", v.sezione | first -%}
+{%- capture cerca -%}{{ v.titolo }} {{ v.argomento }} {{ v.classe }} {{ v.tipo }}{%- endcapture -%}
+<li class="voce" data-data="{{ v.data | date: '%Y-%m-%d' }}" data-cerca="{{ cerca | downcase | escape }}"{% if vs %} style="--accento: {{ vs.colore }}; --accento-chiaro: {{ vs.colore_chiaro }}"{% endif %}>
+  <a href="{{ v.url | relative_url }}">
+    <span class="voce-titolo">{{ v.titolo }}</span>
+    <span class="voce-info">
+      {%- if include.mostra_sezione and vs %}<span class="etichetta">{{ vs.nome }}</span>{% endif -%}
+      {%- if v.tipo %}<span class="etichetta etichetta-tipo">{{ v.tipo }}</span>{% endif -%}
+      <span class="voce-dettagli">{% if v.classe %}{{ v.classe }} &middot; {% endif %}{{ v.data | date: "%d/%m/%Y" }}</span>
+    </span>
+  </a>
+</li>

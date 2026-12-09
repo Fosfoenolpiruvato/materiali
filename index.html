@@ -8,12 +8,29 @@ title: Home
 </section>
 
 <div class="schede-sezioni">
-  {% for s in site.data.sezioni %}
-  {% assign n = site.esercizi | where: "sezione", s.nome | size %}
-  <a class="scheda-sezione" href="{{ s.url | relative_url }}">
-    <h2>{{ s.nome }}</h2>
-    <p>{{ s.descrizione }}</p>
-    <span class="conteggio">{{ n }} {% if n == 1 %}materiale{% else %}materiali{% endif %}</span>
+  {%- for s in site.data.sezioni %}
+  {%- assign n = site.esercizi | where: "sezione", s.nome | size %}
+  <a class="scheda-sezione" href="{{ s.url | relative_url }}" style="--accento: {{ s.colore }}; --accento-chiaro: {{ s.colore_chiaro }}">
+    <span class="icona-tonda">{% include icona.html nome=s.icona %}</span>
+    <span class="scheda-sezione-testo">
+      <span class="scheda-sezione-nome">{{ s.nome }}</span>
+      <span class="scheda-sezione-descr">{{ s.descrizione }}</span>
+      <span class="conteggio">{{ n }} {% if n == 1 %}materiale{% else %}materiali{% endif %}</span>
+    </span>
   </a>
-  {% endfor %}
+  {%- endfor %}
 </div>
+
+<section class="ultimi">
+  <h2>Ultimi materiali</h2>
+  {%- assign recenti = site.esercizi | sort: "data" | reverse %}
+  {%- if recenti.size == 0 %}
+  <p class="vuoto">Non ci sono ancora materiali pubblicati.</p>
+  {%- else %}
+  <ul class="elenco">
+    {%- for e in recenti limit: 5 %}
+    {% include voce.html voce=e mostra_sezione=true %}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>

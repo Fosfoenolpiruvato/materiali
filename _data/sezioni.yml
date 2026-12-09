@@ -1,11 +1,26 @@
+# Ogni sezione ha:
+# - nome: deve coincidere con il valore del campo "Sezione" in Pages CMS
+# - url: indirizzo della pagina della sezione
+# - colore / colore_chiaro: colore di accento e sua versione tenue per gli sfondi
+# - icona: libro, foglio, calcolatrice (vedi _includes/icona.html)
+
 - nome: Classi prime
   url: /prime/
   descrizione: Materiali ed esercizi per le classi prime
+  colore: "#1f5fa8"
+  colore_chiaro: "#e9f0fa"
+  icona: libro
 
 - nome: Classi seconde
   url: /seconde/
   descrizione: Materiali ed esercizi per le classi seconde
+  colore: "#1e7a4f"
+  colore_chiaro: "#e7f4ec"
+  icona: foglio
 
 - nome: TPSC
   url: /tpsc/
   descrizione: Tecniche professionali dei servizi commerciali
+  colore: "#b0500f"
+  colore_chiaro: "#fcefe3"
+  icona: calcolatrice

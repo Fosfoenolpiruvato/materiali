@@ -1,38 +1,57 @@
 ---
 layout: default
 ---
-{% assign sez = site.data.sezioni | where: "nome", page.sezione | first %}
+{%- assign sez = site.data.sezioni | where: "nome", page.sezione | first %}
 <p class="briciole">
-  <a href="{{ '/' | relative_url }}">Home</a> /
+  <a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">/</span>
   {% if sez %}<a href="{{ sez.url | relative_url }}">{{ sez.nome }}</a>{% else %}{{ page.sezione }}{% endif %}
 </p>
 
+<div class="solo-stampa intestazione-stampa">
+  <p class="scuola">{{ site.scuola }}</p>
+  <p class="campi-stampa">
+    <span>Cognome e nome <span class="riga riga-lunga"></span></span>
+    <span>Classe <span class="riga"></span></span>
+    <span>Data <span class="riga"></span></span>
+  </p>
+</div>
+
 <article class="esercizio">
-  {% if page.tipo %}<span class="etichetta">{{ page.tipo }}</span>{% endif %}
+  <div class="etichette">
+    {% if sez %}<span class="etichetta">{{ sez.nome }}</span>{% endif %}
+    {% if page.tipo %}<span class="etichetta etichetta-tipo">{{ page.tipo }}</span>{% endif %}
+  </div>
   <h1>{{ page.titolo }}</h1>
 
   <dl class="scheda">
     {% if page.classe %}<div><dt>Classe</dt><dd>{{ page.classe }}</dd></div>{% endif %}
-    {% if page.argomento %}<div><dt>Argomento</dt><dd>{{ page.argomento }}</dd></div>{% endif %}
+    {% if page.argomento %}<div class="largo"><dt>Argomento</dt><dd>{{ page.argomento }}</dd></div>{% endif %}
     {% if page.strumento %}<div><dt>Strumento</dt><dd>{{ page.strumento }}</dd></div>{% endif %}
     {% if page.durata %}<div><dt>Durata</dt><dd>{{ page.durata }}</dd></div>{% endif %}
-    {% if page.data %}<div><dt>Data</dt><dd>{{ page.data | date: "%d/%m/%Y" }}</dd></div>{% endif %}
+    {% if page.data %}<div><dt>Pubblicato</dt><dd>{{ page.data | date: "%d/%m/%Y" }}</dd></div>{% endif %}
   </dl>
+
+  <details class="indice" hidden>
+    <summary>{% include icona.html nome="indice" %} In questa pagina</summary>
+    <ol></ol>
+  </details>
 
   <div class="testo">
     {{ content }}
   </div>
 
-  {% if page.allegati and page.allegati.size > 0 %}
+  {%- if page.allegati and page.allegati.size > 0 %}
   <section class="allegati">
     <h2>Allegati</h2>
     <ul>
-      {% for a in page.allegati %}
-      <li><a href="{{ a | relative_url }}" download>{{ a | split: "/" | last }}</a></li>
-      {% endfor %}
+      {%- for a in page.allegati %}
+      <li><a href="{{ a | relative_url }}" download>{% include icona.html nome="scarica" %}<span>{{ a | split: "/" | last }}</span></a></li>
+      {%- endfor %}
     </ul>
   </section>
-  {% endif %}
+  {%- endif %}
 
-  <p class="azioni"><button type="button" onclick="window.print()">Stampa</button></p>
+  <p class="azioni">
+    <button type="button" class="pulsante" onclick="window.print()">{% include icona.html nome="stampa" %} Stampa</button>
+  </p>
 </article>

@@ -1,6 +1,11 @@
 title: Materiale didattico ed esercizi
 description: Materiali ed esercizi per gli studenti
 lang: it
+autore: gius.p
+anno: 2026
+
+# Compare solo nella versione stampata degli esercizi
+scuola: "IPSAR Luigi Carnacina - Bardolino"
 
 # Nome del repository GitHub preceduto da "/"
 # Se il repository si chiama "materiali", lascia così.

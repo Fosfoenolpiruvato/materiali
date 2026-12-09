@@ -1,27 +1,38 @@
 ---
 layout: default
 ---
-<p class="briciole"><a href="{{ '/' | relative_url }}">Home</a> / {{ page.title }}</p>
+{%- assign sez = site.data.sezioni | where: "nome", page.sezione | first %}
+<p class="briciole"><a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">/</span> {{ page.title }}</p>
 
-<h1>{{ page.title }}</h1>
-{% if page.descrizione %}<p class="sottotitolo">{{ page.descrizione }}</p>{% endif %}
+<div class="titolo-sezione">
+  {% if sez %}<span class="icona-tonda">{% include icona.html nome=sez.icona %}</span>{% endif %}
+  <div>
+    <h1>{{ page.title }}</h1>
+    {% if page.descrizione %}<p class="sottotitolo">{{ page.descrizione }}</p>{% endif %}
+  </div>
+</div>
 
-{% assign lista = site.esercizi | where: "sezione", page.sezione | sort: "data" | reverse %}
+{%- assign lista = site.esercizi | where: "sezione", page.sezione | sort: "data" | reverse %}
 
-{% if lista.size == 0 %}
+{%- if lista.size == 0 %}
 <p class="vuoto">Non ci sono ancora materiali in questa sezione.</p>
-{% else %}
-<ul class="elenco">
-  {% for e in lista %}
-  <li>
-    <a href="{{ e.url | relative_url }}">
-      <span class="elenco-titolo">{{ e.titolo }}</span>
-      <span class="elenco-info">
-        {% if e.tipo %}<span class="etichetta">{{ e.tipo }}</span>{% endif %}
-        {% if e.classe %}{{ e.classe }} &middot; {% endif %}{{ e.data | date: "%d/%m/%Y" }}
-      </span>
-    </a>
-  </li>
-  {% endfor %}
-</ul>
-{% endif %}
+{%- else %}
+<div class="ricerca">
+  {% include icona.html nome="cerca" %}
+  <label for="cerca" class="nascosto">Cerca nei materiali</label>
+  <input type="search" id="cerca" placeholder="Cerca per titolo, argomento, classe..." autocomplete="off" enterkeyhint="search">
+</div>
+
+{%- assign gruppi = lista | group_by: "argomento" %}
+{%- for g in gruppi %}
+<section class="gruppo">
+  <h2 class="gruppo-titolo">{% if g.name and g.name != "" %}{{ g.name }}{% else %}Altri materiali{% endif %}</h2>
+  <ul class="elenco">
+    {%- for e in g.items %}
+    {% include voce.html voce=e %}
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+<p class="vuoto nessun-risultato" hidden>Nessun materiale corrisponde alla ricerca.</p>
+{%- endif %}
