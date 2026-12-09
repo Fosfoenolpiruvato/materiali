@@ -1,0 +1,22 @@
+title: Materiale didattico ed esercizi
+description: Materiali ed esercizi per gli studenti
+lang: it
+
+# Nome del repository GitHub preceduto da "/"
+# Se il repository si chiama "materiali", lascia così.
+baseurl: "/materiali"
+
+collections:
+  esercizi:
+    output: true
+    permalink: /esercizi/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: esercizi
+    values:
+      layout: esercizio
+
+exclude:
+  - README.md

@@ -1,0 +1,179 @@
+:root {
+  --blu: #1f4e79;
+  --blu-chiaro: #e8f0f8;
+  --testo: #1d2430;
+  --grigio: #5b6575;
+  --bordo: #d9dee5;
+  --sfondo: #f6f7f9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--testo);
+  background: var(--sfondo);
+}
+
+a { color: var(--blu); }
+
+.contenitore {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Testata */
+.testata {
+  background: var(--blu);
+  color: #fff;
+  padding: 14px 0;
+}
+.testata .contenitore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.logo {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.menu { display: flex; flex-wrap: wrap; gap: 6px; }
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+.menu a:hover, .menu a.attivo { background: rgba(255, 255, 255, 0.18); }
+
+main { padding: 28px 20px 48px; }
+
+h1 { font-size: 1.8em; line-height: 1.25; margin: 0.2em 0 0.4em; }
+h2 { color: var(--blu); margin-top: 1.8em; }
+h3 { margin-top: 1.5em; }
+
+.sottotitolo { color: var(--grigio); margin-top: 0; }
+.briciole { font-size: 14px; color: var(--grigio); margin: 0 0 8px; }
+.briciole a { text-decoration: none; }
+
+/* Home */
+.intro { margin-bottom: 24px; }
+.schede-sezioni {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.scheda-sezione {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: 10px;
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.scheda-sezione:hover {
+  border-color: var(--blu);
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.12);
+}
+.scheda-sezione h2 { margin: 0 0 6px; font-size: 1.3em; }
+.scheda-sezione p { margin: 0 0 12px; color: var(--grigio); font-size: 15px; }
+.conteggio { font-size: 13px; color: var(--blu); font-weight: 600; }
+
+/* Elenco esercizi */
+.elenco { list-style: none; padding: 0; margin: 0; }
+.elenco li { margin-bottom: 10px; }
+.elenco a {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+}
+.elenco a:hover { border-color: var(--blu); }
+.elenco-titolo { display: block; font-weight: 600; color: var(--blu); }
+.elenco-info { display: block; font-size: 14px; color: var(--grigio); margin-top: 4px; }
+.vuoto { color: var(--grigio); font-style: italic; }
+
+.etichetta {
+  display: inline-block;
+  background: var(--blu-chiaro);
+  color: var(--blu);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+/* Pagina esercizio */
+.esercizio {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: 10px;
+  padding: 28px;
+}
+.scheda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 20px;
+  background: var(--sfondo);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 16px 0 8px;
+}
+.scheda dt { font-size: 12px; text-transform: uppercase; color: var(--grigio); letter-spacing: 0.04em; }
+.scheda dd { margin: 0; font-weight: 600; }
+.testo li { margin-bottom: 6px; }
+.testo code {
+  background: var(--sfondo);
+  border: 1px solid var(--bordo);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}
+.testo table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+.testo th, .testo td { border: 1px solid var(--bordo); padding: 6px 10px; text-align: left; }
+.testo th { background: var(--blu-chiaro); }
+.testo img { max-width: 100%; height: auto; }
+
+.azioni { margin-top: 28px; }
+.azioni button {
+  font: inherit;
+  font-size: 15px;
+  background: var(--blu);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.piede { color: var(--grigio); font-size: 14px; padding: 20px 0 30px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .esercizio { padding: 18px; }
+  h1 { font-size: 1.5em; }
+}
+
+@media print {
+  .testata, .piede, .briciole, .azioni { display: none; }
+  body { background: #fff; font-size: 12pt; }
+  main { padding: 0; }
+  .esercizio { border: 0; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+}

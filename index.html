@@ -1,0 +1,19 @@
+---
+layout: default
+title: Home
+---
+<section class="intro">
+  <h1>{{ site.title }}</h1>
+  <p class="sottotitolo">Scegli la sezione per trovare materiali, esercitazioni e verifiche.</p>
+</section>
+
+<div class="schede-sezioni">
+  {% for s in site.data.sezioni %}
+  {% assign n = site.esercizi | where: "sezione", s.nome | size %}
+  <a class="scheda-sezione" href="{{ s.url | relative_url }}">
+    <h2>{{ s.nome }}</h2>
+    <p>{{ s.descrizione }}</p>
+    <span class="conteggio">{{ n }} {% if n == 1 %}materiale{% else %}materiali{% endif %}</span>
+  </a>
+  {% endfor %}
+</div>

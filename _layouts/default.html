@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.titolo %}{{ page.titolo }} | {% elsif page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="testata">
+    <div class="contenitore">
+      <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="menu">
+        {% for s in site.data.sezioni %}
+        <a href="{{ s.url | relative_url }}"{% if page.url == s.url or page.sezione == s.nome %} class="attivo"{% endif %}>{{ s.nome }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenitore">
+    {{ content }}
+  </main>
+
+  <footer class="piede">
+    <div class="contenitore">{{ site.title }}</div>
+  </footer>
+</body>
+</html>

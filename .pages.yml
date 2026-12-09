@@ -1,0 +1,53 @@
+media:
+  input: assets/allegati
+  output: /assets/allegati
+
+content:
+  - name: esercizi
+    label: Esercizi e materiali
+    type: collection
+    path: _esercizi
+    filename: "{primary}.md"
+    view:
+      fields: [titolo, sezione, data]
+      primary: titolo
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: sezione
+        label: Sezione
+        type: select
+        required: true
+        options:
+          values: [Classi prime, Classi seconde, TPSC]
+      - name: tipo
+        label: Tipo
+        type: select
+        options:
+          values: [Esercizio, Verifica, Materiale, Dispensa]
+      - name: classe
+        label: Classe
+        type: string
+      - name: argomento
+        label: Argomento
+        type: string
+      - name: strumento
+        label: Strumento
+        type: string
+      - name: durata
+        label: Durata
+        type: string
+      - name: data
+        label: Data
+        type: date
+        required: true
+      - name: allegati
+        label: Allegati
+        type: file
+        options:
+          multiple: true
+      - name: body
+        label: Testo
+        type: rich-text

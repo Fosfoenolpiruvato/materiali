@@ -1,0 +1,11 @@
+- nome: Classi prime
+  url: /prime/
+  descrizione: Materiali ed esercizi per le classi prime
+
+- nome: Classi seconde
+  url: /seconde/
+  descrizione: Materiali ed esercizi per le classi seconde
+
+- nome: TPSC
+  url: /tpsc/
+  descrizione: Tecniche professionali dei servizi commerciali

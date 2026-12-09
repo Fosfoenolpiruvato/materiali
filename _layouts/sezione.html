@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<p class="briciole"><a href="{{ '/' | relative_url }}">Home</a> / {{ page.title }}</p>
+
+<h1>{{ page.title }}</h1>
+{% if page.descrizione %}<p class="sottotitolo">{{ page.descrizione }}</p>{% endif %}
+
+{% assign lista = site.esercizi | where: "sezione", page.sezione | sort: "data" | reverse %}
+
+{% if lista.size == 0 %}
+<p class="vuoto">Non ci sono ancora materiali in questa sezione.</p>
+{% else %}
+<ul class="elenco">
+  {% for e in lista %}
+  <li>
+    <a href="{{ e.url | relative_url }}">
+      <span class="elenco-titolo">{{ e.titolo }}</span>
+      <span class="elenco-info">
+        {% if e.tipo %}<span class="etichetta">{{ e.tipo }}</span>{% endif %}
+        {% if e.classe %}{{ e.classe }} &middot; {% endif %}{{ e.data | date: "%d/%m/%Y" }}
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
