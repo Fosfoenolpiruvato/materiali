@@ -1,6 +1,7 @@
 ---
 titolo: "Domanda alberghiera per tipo di località: calcoli e grafici"
-sezione: Classi prime
+sezione: TIC
+sottosezione: Esercizi
 tipo: Esercizio
 argomento: Fogli di calcolo
 strumento: Excel o Google Fogli

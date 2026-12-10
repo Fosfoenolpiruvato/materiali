@@ -2,31 +2,58 @@
 layout: default
 ---
 {%- assign sez = site.data.sezioni | where: "nome", page.sezione | first %}
-<p class="briciole"><a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">/</span> {{ page.title }}</p>
+{%- if page.sottosezione and sez.sottosezioni %}
+  {%- assign sotto = sez.sottosezioni | where: "nome", page.sottosezione | first %}
+{%- endif %}
+
+<p class="briciole">
+  <a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">/</span>
+  {% if sotto %}<a href="{{ sez.url | relative_url }}">{{ sez.nome }}</a> <span aria-hidden="true">/</span> {{ sotto.nome }}{% else %}{{ page.title }}{% endif %}
+</p>
 
 <div class="titolo-sezione">
-  {% if sez %}<span class="icona-tonda">{% include icona.html nome=sez.icona %}</span>{% endif %}
+  {%- assign icona_titolo = sotto.icona | default: sez.icona %}
+  {% if icona_titolo %}<span class="icona-tonda">{% include icona.html nome=icona_titolo %}</span>{% endif %}
   <div>
-    <h1>{{ page.title }}</h1>
+    <h1>{% if sotto %}{{ sez.nome }}: {{ page.title }}{% else %}{{ page.title }}{% endif %}</h1>
     {% if page.descrizione %}<p class="sottotitolo">{{ page.descrizione }}</p>{% endif %}
   </div>
 </div>
 
-{%- assign lista = site.esercizi | where: "sezione", page.sezione | sort: "data" | reverse %}
+{%- if sez.sottosezioni and page.sottosezione == nil %}
+{%- comment %} Pagina principale di una sezione con sottosezioni: mostra le schede {% endcomment %}
+<div class="schede-sezioni schede-sottosezioni">
+  {%- for s in sez.sottosezioni %}
+  {%- assign n = site.esercizi | where: "sezione", sez.nome | where: "sottosezione", s.nome | size %}
+  <a class="scheda-sezione" href="{{ s.url | relative_url }}" style="--accento: {{ sez.colore }}; --accento-chiaro: {{ sez.colore_chiaro }}">
+    <span class="icona-tonda">{% include icona.html nome=s.icona %}</span>
+    <span class="scheda-sezione-testo">
+      <span class="scheda-sezione-nome">{{ s.nome }}</span>
+      <span class="scheda-sezione-descr">{{ s.descrizione }}</span>
+      <span class="conteggio">{{ n }} {% if n == 1 %}elemento{% else %}elementi{% endif %}</span>
+    </span>
+  </a>
+  {%- endfor %}
+</div>
+
+{%- else %}
+{%- assign lista = site.esercizi | where: "sezione", page.sezione %}
+{%- if page.sottosezione %}{% assign lista = lista | where: "sottosezione", page.sottosezione %}{% endif %}
+{%- assign lista = lista | sort: "data" | reverse %}
 
 {%- if lista.size == 0 %}
-<p class="vuoto">Non ci sono ancora materiali in questa sezione.</p>
+<p class="vuoto">Non ci sono ancora contenuti in questa sezione.</p>
 {%- else %}
 <div class="ricerca">
   {% include icona.html nome="cerca" %}
-  <label for="cerca" class="nascosto">Cerca nei materiali</label>
+  <label for="cerca" class="nascosto">Cerca</label>
   <input type="search" id="cerca" placeholder="Cerca per titolo, argomento, classe..." autocomplete="off" enterkeyhint="search">
 </div>
 
 {%- assign gruppi = lista | group_by: "argomento" %}
 {%- for g in gruppi %}
 <section class="gruppo">
-  <h2 class="gruppo-titolo">{% if g.name and g.name != "" %}{{ g.name }}{% else %}Altri materiali{% endif %}</h2>
+  <h2 class="gruppo-titolo">{% if g.name and g.name != "" %}{{ g.name }}{% else %}Altri contenuti{% endif %}</h2>
   <ul class="elenco">
     {%- assign con_ordine = g.items | where_exp: "i", "i.ordine" %}
     {%- if con_ordine.size > 0 %}{% assign voci = g.items | sort: "ordine", "last" %}{% else %}{% assign voci = g.items %}{% endif %}
@@ -36,5 +63,6 @@ layout: default
   </ul>
 </section>
 {%- endfor %}
-<p class="vuoto nessun-risultato" hidden>Nessun materiale corrisponde alla ricerca.</p>
+<p class="vuoto nessun-risultato" hidden>Nessun contenuto corrisponde alla ricerca.</p>
+{%- endif %}
 {%- endif %}

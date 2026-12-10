@@ -1,6 +1,7 @@
 ---
 titolo: "Fattura di un'agenzia viaggi con IVA a più aliquote"
-sezione: Classi prime
+sezione: TIC
+sottosezione: Esercizi
 tipo: Esercizio
 argomento: Fogli di calcolo
 strumento: Excel o Google Fogli

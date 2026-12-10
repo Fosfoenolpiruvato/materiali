@@ -2,9 +2,11 @@
 layout: default
 ---
 {%- assign sez = site.data.sezioni | where: "nome", page.sezione | first %}
+{%- if page.sottosezione and sez.sottosezioni %}{% assign sotto = sez.sottosezioni | where: "nome", page.sottosezione | first %}{% endif %}
 <p class="briciole">
   <a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">/</span>
   {% if sez %}<a href="{{ sez.url | relative_url }}">{{ sez.nome }}</a>{% else %}{{ page.sezione }}{% endif %}
+  {% if sotto %}<span aria-hidden="true">/</span> <a href="{{ sotto.url | relative_url }}">{{ sotto.nome }}</a>{% endif %}
 </p>
 
 <div class="solo-stampa intestazione-stampa">
@@ -18,7 +20,7 @@ layout: default
 
 <article class="esercizio">
   <div class="etichette">
-    {% if sez %}<span class="etichetta">{{ sez.nome }}</span>{% endif %}
+    {% if sez %}<span class="etichetta">{{ sez.nome }}{% if page.sottosezione %} &middot; {{ page.sottosezione }}{% endif %}</span>{% endif %}
     {% if page.tipo %}<span class="etichetta etichetta-tipo">{{ page.tipo }}</span>{% endif %}
   </div>
   <h1>{{ page.titolo }}</h1>

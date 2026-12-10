@@ -1,6 +1,7 @@
 ---
 titolo: "Acquisti di una sartoria"
-sezione: Classi prime
+sezione: TIC
+sottosezione: Esercizi
 tipo: Esercizio
 argomento: Fogli di calcolo
 strumento: Excel o Google Fogli

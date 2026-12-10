@@ -1,6 +1,7 @@
 ---
 titolo: "Inventario degli acquisti di un ristorante"
-sezione: Classi prime
+sezione: TIC
+sottosezione: Esercizi
 tipo: Esercizio
 argomento: Fogli di calcolo
 strumento: Excel o Google Fogli

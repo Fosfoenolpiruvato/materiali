@@ -1,6 +1,7 @@
 ---
 titolo: "Pagella: media dei voti, frequenza ed esito"
-sezione: Classi prime
+sezione: TIC
+sottosezione: Esercizi
 tipo: Esercizio
 argomento: Fogli di calcolo
 strumento: Excel o Google Fogli

@@ -5,7 +5,7 @@
   <a href="{{ v.url | relative_url }}">
     <span class="voce-titolo">{{ v.titolo }}</span>
     <span class="voce-info">
-      {%- if include.mostra_sezione and vs %}<span class="etichetta">{{ vs.nome }}</span>{% endif -%}
+      {%- if include.mostra_sezione and vs %}<span class="etichetta">{{ vs.nome }}{% if v.sottosezione %} &middot; {{ v.sottosezione }}{% endif %}</span>{% endif -%}
       {%- if v.tipo %}<span class="etichetta etichetta-tipo">{{ v.tipo }}</span>{% endif -%}
       <span class="voce-dettagli">{% if v.classe %}{{ v.classe }} &middot; {% endif %}{{ v.data | date: "%d/%m/%Y" }}</span>
     </span>

@@ -1,6 +1,7 @@
 ---
 titolo: "Cinema multisala: spettatori e incassi della settimana"
-sezione: Classi prime
+sezione: TIC
+sottosezione: Esercizi
 tipo: Esercizio
 argomento: Fogli di calcolo
 strumento: Excel o Google Fogli

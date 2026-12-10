@@ -21,7 +21,12 @@ content:
         type: select
         required: true
         options:
-          values: [Classi prime, Classi seconde, TPSC]
+          values: [TIC, TPSC]
+      - name: sottosezione
+        label: Sottosezione (solo per TIC)
+        type: select
+        options:
+          values: [Materiali, Esercizi]
       - name: tipo
         label: Tipo
         type: select
@@ -43,6 +48,9 @@ content:
         label: Data
         type: date
         required: true
+      - name: ordine
+        label: Ordine nell'elenco (facoltativo, 1 = primo)
+        type: number
       - name: allegati
         label: Allegati
         type: file

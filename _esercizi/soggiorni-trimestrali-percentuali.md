@@ -1,6 +1,7 @@
 ---
 titolo: "Soggiorni trimestrali: totali e percentuali"
-sezione: Classi prime
+sezione: TIC
+sottosezione: Esercizi
 tipo: Esercizio
 argomento: Fogli di calcolo
 strumento: Excel o Google Fogli
