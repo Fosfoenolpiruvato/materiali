@@ -20,8 +20,6 @@ Un ristorante registra gli acquisti di prodotti alimentari e attrezzature. Il fo
 
 ## Consegna
 
-**Foglio "Inventario"**
-
 Completa la tabella determinando, per ogni prodotto:
 
 - l'importo totale;
