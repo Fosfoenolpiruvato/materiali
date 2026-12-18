@@ -14,8 +14,6 @@ Ricopia la tabella dell'immagine in un nuovo foglio di calcolo, **nelle stesse r
 
 Un ristorante registra gli acquisti di prodotti alimentari e attrezzature. Il fornitore concede uno sconto uguale su tutti gli acquisti; ogni prodotto ha la sua aliquota IVA. L'esercizio ha due tabelle, da ricopiare in due fogli dello stesso file, chiamati **Inventario** e **Dati mancanti**.
 
-## Tabella 1 - Foglio "Inventario"
-
 [![Tabella di partenza dell'esercizio](../../assets/img/prime/inventario-ristorante.png)](../../assets/img/prime/inventario-ristorante.png)
 
 *Su telefono scorri l'immagine verso destra; tocca o clicca per aprirla a schermo intero.*
