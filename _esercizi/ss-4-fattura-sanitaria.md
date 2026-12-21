@@ -15,9 +15,9 @@ Ricopia la tabella dell'immagine in un nuovo foglio di calcolo, **nelle stesse r
 
 ## Situazione
 
-La Sanitaria Salus fornisce ausili, apparecchi e materiale sanitario alla RSA Villa Serena e deve preparare la fattura del mese.
+La Sanitaria Salus fornisce apparecchi, arredi e materiale sanitario alla RSA Villa Serena e deve preparare la fattura del mese.
 
-Su alcuni prodotti la sanitaria concede uno sconto, diverso da prodotto a prodotto (colonna "Sconto"). Dopo lo sconto si aggiunge l'IVA, che non è uguale per tutti i prodotti: per esempio gli ausili per le persone con disabilità hanno un'IVA ridotta (colonna "IVA").
+Su alcuni prodotti la sanitaria concede uno sconto, diverso da prodotto a prodotto (colonna "Sconto"). Dopo lo sconto si aggiunge l'IVA (colonna "IVA"). In questa fattura l'IVA è del 22% su tutti i prodotti.
 
 ## Tabella da ricopiare
 

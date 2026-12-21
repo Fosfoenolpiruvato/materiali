@@ -15,9 +15,9 @@ Ricopia la tabella dell'immagine in un nuovo foglio di calcolo, **nelle stesse r
 
 ## Situazione
 
-Il Poliambulatorio San Luca è aperto dal lunedì al sabato: dal lunedì al venerdì sia la mattina sia il pomeriggio, il sabato solo la mattina. Per ogni visita il paziente paga un ticket, che cambia a seconda del tipo di visita.
+Il Poliambulatorio San Luca è aperto dal lunedì al sabato, la mattina e il pomeriggio. Per ogni visita il paziente paga un ticket, che cambia a seconda del tipo di visita.
 
-La segreteria ha annotato, giorno per giorno, il numero di visite e il totale dei ticket incassati la mattina e il pomeriggio. Ora il responsabile vuole un riepilogo della settimana.
+La segreteria ha annotato, giorno per giorno, il numero di visite e il totale dei ticket incassati la mattina e il pomeriggio. Ora il responsabile vuole un riepilogo della settimana: quante visite ci sono state, quanto si è incassato, qual è stato il giorno con più lavoro e quello con meno.
 
 ## Tabella da ricopiare
 
@@ -30,7 +30,7 @@ La segreteria ha annotato, giorno per giorno, il numero di visite e il totale de
 Completa la tabella determinando, per ogni giorno:
 
 - il totale delle visite;
-- il totale dei ticket incassati;
+- il totale dei ticket;
 - il ticket medio per visita, cioè quanto ha pagato in media ogni paziente.
 
 Scrivi ogni formula **solo nella prima riga** (riga 3) e copiala nelle righe sotto trascinandola: i risultati devono essere corretti in tutte le righe.

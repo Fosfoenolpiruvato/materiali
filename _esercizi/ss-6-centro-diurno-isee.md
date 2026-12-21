@@ -17,7 +17,7 @@ Ricopia la tabella dell'immagine in un nuovo foglio di calcolo, **nelle stesse r
 
 Il Centro Diurno Arcobaleno accoglie durante il giorno persone con disabilità, che partecipano ad attività educative, di laboratorio e di socializzazione. Ogni famiglia paga una retta in base ai giorni di frequenza del mese; il costo di un giorno è uguale per tutti (cella `K2`).
 
-Le famiglie con un ISEE (l'indicatore della situazione economica) **fino a** quello indicato nella cella `K3` hanno diritto a un'agevolazione: uno sconto sul costo della frequenza, con la percentuale indicata nella cella `K4`. Le altre famiglie pagano la retta intera.
+Le famiglie con un ISEE (l'indicatore della situazione economica) **fino a** quello indicato nella cella `K3` hanno diritto a un'agevolazione: uno sconto con la percentuale indicata nella cella `K4`. Le altre famiglie pagano la cifra intera.
 
 ## Tabella da ricopiare
 

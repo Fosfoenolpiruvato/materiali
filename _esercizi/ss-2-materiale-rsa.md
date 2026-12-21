@@ -41,6 +41,6 @@ Nella riga del totale calcola, sommando le celle, il totale della spesa e il tot
 
 Nella cella `E11` calcola il valore del materiale rimasto in magazzino: la spesa totale meno il costo totale dei pezzi usati.
 
-Prova infine a cambiare il numero di guanti usati: tutti i risultati collegati devono aggiornarsi da soli.
+Prova infine a cambiare il numero di guanti monouso usati: tutti i risultati collegati devono aggiornarsi da soli.
 
 Formatta gli importi in valuta. Il costo di un pezzo deve essere mostrato con tre decimali.

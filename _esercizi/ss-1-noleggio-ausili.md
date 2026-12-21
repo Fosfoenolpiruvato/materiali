@@ -17,7 +17,7 @@ Ricopia la tabella dell'immagine in un nuovo foglio di calcolo, **nelle stesse r
 
 La Sanitaria Salus noleggia ausili a persone anziane, disabili o che stanno recuperando dopo un intervento: carrozzine, deambulatori, letti ortopedici e altro. Deve preparare il listino da consegnare alle famiglie e da esporre in negozio.
 
-Per ogni ausilio il listino indica la categoria, se l'ausilio viene consegnato a domicilio e il prezzo del noleggio per una settimana e per un mese.
+Per ogni ausilio il listino indica la categoria, se la consegna a domicilio è compresa e il prezzo del noleggio per una settimana e per un mese.
 
 ## Tabella da ricopiare
 
@@ -34,8 +34,8 @@ Scrivi i dati **nelle stesse celle** dell'immagine, poi formatta la tabella cos�
 - metti in grassetto il titolo e le intestazioni, e colora lo sfondo delle intestazioni;
 - manda a capo il testo delle intestazioni dove serve e centralo;
 - allarga le colonne in modo che tutto il testo si legga;
-- scrivi in corsivo le colonne "Categoria" e "Consegna a domicilio" e la nota della riga 11, che sta in un'unica cella ottenuta unendo le celle da `A11` a `E11`;
-- centra il testo delle colonne "Categoria" e "Consegna a domicilio";
+- scrivi in corsivo e centra il testo delle colonne "Categoria" e "Consegna a domicilio";
+- scrivi in corsivo la nota della riga 11, che sta in un'unica cella ottenuta unendo le celle da `A11` a `E11`;
 - metti i bordi sottili a tutte le celle della tabella e un bordo spesso intorno al titolo, intorno alle intestazioni e intorno a tutta la tabella.
 
 Formatta i prezzi in valuta (euro): il simbolo € **non** va scritto a mano, ma deve comparire grazie al formato della cella.
