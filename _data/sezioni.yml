@@ -20,6 +20,10 @@
       url: /tic/esercizi/
       descrizione: Esercitazioni di laboratorio da svolgere al computer
       icona: matita
+    - nome: Classi Prime - Fogli di calcolo
+      url: /tic/prime-fogli-di-calcolo/
+      descrizione: Percorso in sette lezioni sui fogli di calcolo per le classi prime
+      icona: foglio
 
 - nome: TPSC
   url: /tpsc/
